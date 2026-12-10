@@ -1,7 +1,7 @@
 ﻿
 namespace EmployeeManager
 {
-    partial class Form1
+    partial class frmEmpData
     {
         /// <summary>
         /// Required designer variable.
@@ -34,12 +34,13 @@ namespace EmployeeManager
             this.txtLastName = new System.Windows.Forms.TextBox();
             this.lblFirstName = new System.Windows.Forms.Label();
             this.lblLastName = new System.Windows.Forms.Label();
+            this.lblTitle = new System.Windows.Forms.Label();
             this.SuspendLayout();
             // 
             // btnSave
             // 
             this.btnSave.Font = new System.Drawing.Font("Arial", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnSave.Location = new System.Drawing.Point(106, 133);
+            this.btnSave.Location = new System.Drawing.Point(117, 177);
             this.btnSave.Name = "btnSave";
             this.btnSave.Size = new System.Drawing.Size(75, 23);
             this.btnSave.TabIndex = 0;
@@ -50,7 +51,7 @@ namespace EmployeeManager
             // txtFirstName
             // 
             this.txtFirstName.Font = new System.Drawing.Font("Arial", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtFirstName.Location = new System.Drawing.Point(190, 42);
+            this.txtFirstName.Location = new System.Drawing.Point(190, 86);
             this.txtFirstName.Name = "txtFirstName";
             this.txtFirstName.Size = new System.Drawing.Size(100, 22);
             this.txtFirstName.TabIndex = 1;
@@ -58,7 +59,7 @@ namespace EmployeeManager
             // txtLastName
             // 
             this.txtLastName.Font = new System.Drawing.Font("Arial", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtLastName.Location = new System.Drawing.Point(190, 75);
+            this.txtLastName.Location = new System.Drawing.Point(190, 119);
             this.txtLastName.Name = "txtLastName";
             this.txtLastName.Size = new System.Drawing.Size(100, 22);
             this.txtLastName.TabIndex = 2;
@@ -67,7 +68,7 @@ namespace EmployeeManager
             // 
             this.lblFirstName.AutoSize = true;
             this.lblFirstName.Font = new System.Drawing.Font("Arial", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblFirstName.Location = new System.Drawing.Point(33, 45);
+            this.lblFirstName.Location = new System.Drawing.Point(33, 89);
             this.lblFirstName.Name = "lblFirstName";
             this.lblFirstName.Size = new System.Drawing.Size(76, 16);
             this.lblFirstName.TabIndex = 3;
@@ -77,24 +78,35 @@ namespace EmployeeManager
             // 
             this.lblLastName.AutoSize = true;
             this.lblLastName.Font = new System.Drawing.Font("Arial", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblLastName.Location = new System.Drawing.Point(33, 78);
+            this.lblLastName.Location = new System.Drawing.Point(33, 122);
             this.lblLastName.Name = "lblLastName";
             this.lblLastName.Size = new System.Drawing.Size(75, 16);
             this.lblLastName.TabIndex = 4;
             this.lblLastName.Text = "Last Name";
             // 
-            // Form1
+            // lblTitle
+            // 
+            this.lblTitle.AutoSize = true;
+            this.lblTitle.Font = new System.Drawing.Font("Arial", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblTitle.Location = new System.Drawing.Point(102, 44);
+            this.lblTitle.Name = "lblTitle";
+            this.lblTitle.Size = new System.Drawing.Size(104, 16);
+            this.lblTitle.TabIndex = 5;
+            this.lblTitle.Text = "Employee Data";
+            // 
+            // frmEmpData
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(338, 336);
+            this.ClientSize = new System.Drawing.Size(309, 237);
+            this.Controls.Add(this.lblTitle);
             this.Controls.Add(this.lblLastName);
             this.Controls.Add(this.lblFirstName);
             this.Controls.Add(this.txtLastName);
             this.Controls.Add(this.txtFirstName);
             this.Controls.Add(this.btnSave);
-            this.Name = "Form1";
-            this.Text = "Form1";
+            this.Name = "frmEmpData";
+            this.Text = "Employee Data";
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -107,6 +119,7 @@ namespace EmployeeManager
         private System.Windows.Forms.TextBox txtLastName;
         private System.Windows.Forms.Label lblFirstName;
         private System.Windows.Forms.Label lblLastName;
+        private System.Windows.Forms.Label lblTitle;
     }
 }
 

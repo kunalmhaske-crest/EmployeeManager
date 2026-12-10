@@ -10,9 +10,9 @@ using System.Windows.Forms;
 
 namespace EmployeeManager
 {
-    public partial class Form1 : Form
+    public partial class frmEmpData : Form
     {
-        public Form1()
+        public frmEmpData()
         {
             InitializeComponent();
             // Git learning test
