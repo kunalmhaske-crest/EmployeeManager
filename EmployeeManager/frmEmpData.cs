@@ -48,6 +48,7 @@ namespace EmployeeManager
             ClearInputs();
         }
 
+        //Test Code
         public static string FormatSaveMessage(string firstName, string lastName)
         {
             return $"First Name : {firstName}\nLast Name : {lastName}";
