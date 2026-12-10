@@ -1,4 +1,5 @@
-﻿using System;
+﻿#region Namespaces
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -6,24 +7,22 @@ using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using System.Windows.Forms;
-
+using System.Windows.Forms;				
+#endregion
 namespace EmployeeManager
 {
+    #region Class
     public partial class frmEmpData : Form
     {
+        #region Constructor	
         public frmEmpData()
         {
             InitializeComponent();
             // Git learning test
         }
-
-        private void btnSave_Click(object sender, EventArgs e)
-        {
-            SaveData();
-        }
-
-        public void SaveData()
+        #endregion
+        #region Private Methods
+        private void SaveData()
         {
             try
             {
@@ -37,12 +36,18 @@ namespace EmployeeManager
             }
             finally
             {
-
+                txtFirstName.Text = txtLastName.Text = "";
             }
+        }
+        private void btnSave_Click(object sender, EventArgs e)
+        {
+            SaveData();
         }
         private void btnClear_Click(object sender, EventArgs e)
         {
             txtFirstName.Text = txtLastName.Text = "";
         }
+        #endregion
     }
+    #endregion
 }
