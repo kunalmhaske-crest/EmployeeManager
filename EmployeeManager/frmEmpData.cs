@@ -22,15 +22,15 @@ namespace EmployeeManager
         }
         #endregion
         #region Private Methods
-        private string SaveData(string firstName, string lastName)
+        private string SaveData(string firstName, string lastName,string age,string gender)
         {
-            return $"First Name : {firstName}\nLast Name : {lastName}";
+            return $"First Name : {firstName}\nLast Name : {lastName}\nAge : {age}\nGender : {gender}";
         }
         private void btnSave_Click(object sender, EventArgs e)
         {
             try
             {
-                string message = SaveData(txtFirstName.Text, txtLastName.Text);
+                string message = SaveData(txtFirstName.Text, txtLastName.Text, nudAge.Value.ToString(), cmbGender.Text);
 
                 MessageBox.Show(message, "SaveData", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
@@ -49,24 +49,30 @@ namespace EmployeeManager
         }
 
         //Test Code
-        public static string FormatSaveMessage(string firstName, string lastName)
+        public static string FormatSaveMessage(string firstName, string lastName, string age, string gender)
         {
-            return $"First Name : {firstName}\nLast Name : {lastName}";
+            return $"First Name : {firstName}\nLast Name : {lastName}\nAge : {age}\nGender : {gender}";
         }
 
-        public void SetInputValuesForTest(string firstName, string lastName)
+        public void SetInputValuesForTest(string firstName, string lastName,string age, string gender)
         {
             txtFirstName.Text = firstName;
             txtLastName.Text = lastName;
+            nudAge.Value = Convert.ToInt32(age);
+            cmbGender.Text = gender;
         }
 
         public string FirstNameForTest => txtFirstName.Text;
-
         public string LastNameForTest => txtLastName.Text;
+        public string AgeForTest => nudAge.Value.ToString();
+        public string GenderForTest => cmbGender.Text;
+
         public void ClearInputs()
         {
             txtFirstName.Text = "";
             txtLastName.Text = "";
+            nudAge.Value = 0;
+            cmbGender.Text = "Select";
         }
 
         #endregion

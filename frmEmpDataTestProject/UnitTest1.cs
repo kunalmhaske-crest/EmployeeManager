@@ -14,12 +14,13 @@ namespace frmEmpDataTestProject
             // Arrange
             string firstName = "Kunal";
             string lastName = "Mhaske";
-
+            string age = "27";
+            string gender = "Male";
             // Act
-            string result = frmEmpData.FormatSaveMessage(firstName, lastName);
+            string result = frmEmpData.FormatSaveMessage(firstName, lastName, age, gender);
 
             // Assert
-            string expected = "First Name : Kunal\nLast Name : Mhaske";
+            string expected = "First Name : Kunal\nLast Name : Mhaske\nAge : 27\nGender : Male";
 
             Assert.AreEqual(expected, result);
         }
@@ -28,10 +29,10 @@ namespace frmEmpDataTestProject
         public void SaveData_ShouldHandleEmptyNames()
         {
             // Arrange & Act
-            string result = frmEmpData.FormatSaveMessage("", "");
+            string result = frmEmpData.FormatSaveMessage("", "","0","Select");
 
             // Assert
-            Assert.AreEqual("First Name : \nLast Name : ", result);
+            Assert.AreEqual("First Name : \nLast Name : \nAge : 0\nGender : Select", result);
         }
 
         [TestMethod]
@@ -42,7 +43,7 @@ namespace frmEmpDataTestProject
                 // Arrange
                 using (var form = new frmEmpData())
                 {
-                    form.SetInputValuesForTest("Kunal", "Mhaske");
+                    form.SetInputValuesForTest("Kunal", "Mhaske","27","Select");
 
                     // Act
                     form.ClearInputs();
@@ -50,6 +51,8 @@ namespace frmEmpDataTestProject
                     // Assert
                     Assert.AreEqual("", form.FirstNameForTest);
                     Assert.AreEqual("", form.LastNameForTest);
+                    Assert.AreEqual("0", form.AgeForTest);
+                    Assert.AreEqual("Select", form.GenderForTest);
                 }
             });
         }
