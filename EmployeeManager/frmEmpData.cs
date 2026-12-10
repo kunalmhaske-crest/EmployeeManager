@@ -20,9 +20,16 @@ namespace EmployeeManager
 
         private void btnSave_Click(object sender, EventArgs e)
         {
-            var firstName = txtFirstName.Text;
-            var lastName = txtLastName.Text;
-            MessageBox.Show($"First Name : {firstName}\nLast Name : {lastName}", System.Reflection.MethodBase.GetCurrentMethod().Name, MessageBoxButtons.OK, MessageBoxIcon.Information);
+            try
+            {
+                var firstName = txtFirstName.Text;
+                var lastName = txtLastName.Text;
+                MessageBox.Show($"First Name : {firstName}\nLast Name : {lastName}", System.Reflection.MethodBase.GetCurrentMethod().Name, MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Exception Message - " + ex.Message + "\n" + "Exception Line No. - " + ex.StackTrace.Substring(ex.StackTrace.LastIndexOf(' ')), System.Reflection.MethodBase.GetCurrentMethod().Name, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
         }
     }
 }
