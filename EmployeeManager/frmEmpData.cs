@@ -36,6 +36,5 @@ namespace EmployeeManager
                 MessageBox.Show("Exception Message - " + ex.Message + "\n" + "Exception Line No. - " + ex.StackTrace.Substring(ex.StackTrace.LastIndexOf(' ')), System.Reflection.MethodBase.GetCurrentMethod().Name, MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
-
     }
 }
