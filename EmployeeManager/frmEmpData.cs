@@ -22,31 +22,52 @@ namespace EmployeeManager
         }
         #endregion
         #region Private Methods
-        private void SaveData()
+        private string SaveData(string firstName, string lastName)
         {
-            try
-            {
-                var firstName = txtFirstName.Text;
-                var lastName = txtLastName.Text;
-                MessageBox.Show($"First Name : {firstName}\nLast Name : {lastName}", System.Reflection.MethodBase.GetCurrentMethod().Name, MessageBoxButtons.OK, MessageBoxIcon.Information);
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Exception Message - " + ex.Message + "\n" + "Exception Line No. - " + ex.StackTrace.Substring(ex.StackTrace.LastIndexOf(' ')), System.Reflection.MethodBase.GetCurrentMethod().Name, MessageBoxButtons.OK, MessageBoxIcon.Warning);
-            }
-            finally
-            {
-                txtFirstName.Text = txtLastName.Text = "";
-            }
+            return $"First Name : {firstName}\nLast Name : {lastName}";
         }
         private void btnSave_Click(object sender, EventArgs e)
         {
-            SaveData();
+            try
+            {
+                string message = SaveData(txtFirstName.Text, txtLastName.Text);
+
+                MessageBox.Show(message, "SaveData", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
+            finally
+            {
+                ClearInputs();
+            }
         }
         private void btnClear_Click(object sender, EventArgs e)
         {
-            txtFirstName.Text = txtLastName.Text = "";
+            ClearInputs();
         }
+
+        public static string FormatSaveMessage(string firstName, string lastName)
+        {
+            return $"First Name : {firstName}\nLast Name : {lastName}";
+        }
+
+        public void SetInputValuesForTest(string firstName, string lastName)
+        {
+            txtFirstName.Text = firstName;
+            txtLastName.Text = lastName;
+        }
+
+        public string FirstNameForTest => txtFirstName.Text;
+
+        public string LastNameForTest => txtLastName.Text;
+        public void ClearInputs()
+        {
+            txtFirstName.Text = "";
+            txtLastName.Text = "";
+        }
+
         #endregion
     }
     #endregion
