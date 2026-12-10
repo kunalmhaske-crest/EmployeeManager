@@ -17,5 +17,12 @@ namespace EmployeeManager
             InitializeComponent();
             // Git learning test
         }
+
+        private void btnSave_Click(object sender, EventArgs e)
+        {
+            var firstName = txtFirstName.Text;
+            var lastName = txtLastName.Text;
+            MessageBox.Show($"First Name : {firstName}\nLast Name : {lastName}", System.Reflection.MethodBase.GetCurrentMethod().Name, MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
     }
 }
